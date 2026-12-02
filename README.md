@@ -7,16 +7,18 @@ CI, deploys, monitoring, backups and incident fixes.
 I also work on contract as a DevOps engineer for a healthcare technology company: a locked-down
 PostgreSQL environment for medical data, with restore-tested backups, host hardening and alerting.
 I'm finishing a B.Eng. in Cybersecurity (VIZJA University, formerly AEH, 2027), so security is part
-of how I build from the start. I like building systems and then trying to break them, and I write about what
-breaks at **[kage7047.github.io](https://kage7047.github.io)**.
+of how I build from the start. Every project here ships with tests that attack it, and controls that prove
+those tests can fail. I write about what they find at **[kage7047.github.io](https://kage7047.github.io)**.
 
 - **Backend:** Python · Go · FastAPI · Celery · PostgreSQL / pgvector · Redis · REST APIs & webhooks
 - **Full-stack:** TypeScript · Next.js · Astro · React · Supabase
 - **DevOps & security:** Linux · Docker · Kubernetes · GitHub Actions · pgBackRest · Kyverno · Sigstore/cosign · SBOM & SLSA · gitleaks · Postgres RLS
-- **Testing:** deterministic simulation · `kill -9` chaos tests · linearizability checking (Porcupine) · pytest · Playwright
-- **AI:** Claude API & Agent SDK · prompt caching · model routing · cost metering
+- **Testing:** deterministic simulation · `kill -9` chaos tests · linearizability checking (Porcupine) · measured false-positive rate and power · pytest · Playwright
+- **AI:** Claude API & Agent SDK · LLM evals in CI · prompt caching · model routing · cost metering
 
 ### Selected work
+
+**Systems**
 
 - **[NudgeLink](https://nudgelink.co)** (private, in production): a multi-tenant SaaS. Durable
   multi-week agent workflows on Postgres + Celery (`FOR UPDATE SKIP LOCKED` claiming, leases for
@@ -37,6 +39,29 @@ breaks at **[kage7047.github.io](https://kage7047.github.io)**.
   plain Postgres: `SKIP LOCKED` claims, leases with fencing tokens and exactly-once effects, proven
   by a `kill -9` chaos test on Postgres 14 to 17. 2,700 jobs/s on a laptop after
   [finding why more workers made it 5× slower](https://kage7047.github.io/writing/more-workers-slower/).
+**Security and operations tools**
+
+- **[crosstenant](https://github.com/Kage7047/crosstenant)**: finds cross-tenant access bugs
+  (BOLA / IDOR) in HTTP APIs by replaying every route as a second tenant and anonymously. A follow-up
+  check catches the API that answers 404 but deletes the data anyway, which a status-code check misses.
+  Proven on a demo API with six planted bugs and zero findings on the fixed version.
+- **[restore-drill](https://github.com/Kage7047/restore-drill)**: proves the newest Postgres backup
+  restores: checksum, restore into a throwaway server as an unprivileged role, exact row counts from
+  the dump's own snapshot, and data age from a heartbeat. It catches a job that dumps the schema
+  without the data, and a dump of a stale replica, both of which restore cleanly. Prometheus alerts included.
+- **[pg-lockcheck](https://github.com/Kage7047/pg-lockcheck)**: measures whether a migration blocks
+  writes, on 3M rows under write load, instead of guessing from rules. Found that the textbook safe
+  foreign-key pattern still blocks in one transaction, and that a 3 s report query turns an instant
+  `ADD COLUMN` into a 3 s write outage.
+- **[evalgate](https://github.com/Kage7047/evalgate)**: a CI gate for LLM prompts and models. CI
+  replays recorded responses, so it never holds an API key, and a signed-rank test blocks real
+  regressions, not noise. A naive gate blocks 44% of PRs that changed nothing; evalgate blocks under 5%.
+- **[tamperlog](https://github.com/Kage7047/tamperlog)**: a tamper-evident audit log in Go:
+  hash-chained entries and ed25519 checkpoints kept by a witness, with 11 attacks showing what each
+  layer catches and the one gap that remains.
+
+**Other projects**
+
 - **[kioku-assistant](https://github.com/Kage7047/kioku-assistant)**: a self-hosted agentic
   personal assistant. FastAPI + Celery + Postgres/pgvector, the Claude Agent SDK over a git-backed
   markdown vault, and a default-deny approval gate on every outbound action, backed by a written
