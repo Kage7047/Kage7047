@@ -39,6 +39,7 @@ those tests can fail. I write about what they find at **[kage7047.github.io](htt
   plain Postgres: `SKIP LOCKED` claims, leases with fencing tokens and exactly-once effects, proven
   by a `kill -9` chaos test on Postgres 14 to 17. 2,700 jobs/s on a laptop after
   [finding why more workers made it 5× slower](https://kage7047.github.io/writing/more-workers-slower/).
+
 **Security and operations tools**
 
 - **[crosstenant](https://github.com/Kage7047/crosstenant)**: finds cross-tenant access bugs
@@ -55,7 +56,7 @@ those tests can fail. I write about what they find at **[kage7047.github.io](htt
   `ADD COLUMN` into a 3 s write outage.
 - **[evalgate](https://github.com/Kage7047/evalgate)**: a CI gate for LLM prompts and models. CI
   replays recorded responses, so it never holds an API key, and a signed-rank test blocks real
-  regressions, not noise. A naive gate blocks 44% of PRs that changed nothing; evalgate blocks under 5%.
+  regressions, not noise. In simulation, a naive gate blocks 44% of PRs that changed nothing; evalgate blocks under 5%.
 - **[tamperlog](https://github.com/Kage7047/tamperlog)**: a tamper-evident audit log in Go:
   hash-chained entries and ed25519 checkpoints kept by a witness, with 11 attacks showing what each
   layer catches and the one gap that remains.
