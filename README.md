@@ -58,7 +58,7 @@ those tests can fail. I write about what they find at **[kage7047.github.io](htt
 - **[evalgate](https://github.com/Kage7047/evalgate)**: a CI gate for LLM prompts and models. CI
   replays recorded responses, so it never holds an API key, and a signed-rank test blocks real
   regressions, not noise. In simulation, a naive gate blocks 44% of PRs that changed nothing; evalgate blocks under 5%.
-  Real run: [swapping Opus for Haiku](https://github.com/Kage7047/evalgate/pull/6) on the example suite.
+  Real run: it [blocks swapping Opus for Haiku](https://github.com/Kage7047/evalgate/pull/8) on a 100-case suite (−11 points, p = 0.002).
 - **[tamperlog](https://github.com/Kage7047/tamperlog)**: a tamper-evident audit log in Go:
   hash-chained entries and ed25519 checkpoints kept by a witness, with 11 attacks showing what each
   layer catches and the one gap that remains.
