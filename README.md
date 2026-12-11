@@ -53,10 +53,12 @@ those tests can fail. I write about what they find at **[kage7047.github.io](htt
 - **[pg-lockcheck](https://github.com/Kage7047/pg-lockcheck)**: measures whether a migration blocks
   writes, on 3M rows under write load, instead of guessing from rules. Found that the textbook safe
   foreign-key pattern still blocks in one transaction, and that a 3 s report query turns an instant
-  `ADD COLUMN` into a 3 s write outage.
+  `ADD COLUMN` into a 3 s write outage. On a migration I had shipped in NudgeLink, it found a
+  [16 s write stall](https://kage7047.github.io/writing/lock-timeout-did-not-help/) that a `lock_timeout` did not prevent.
 - **[evalgate](https://github.com/Kage7047/evalgate)**: a CI gate for LLM prompts and models. CI
   replays recorded responses, so it never holds an API key, and a signed-rank test blocks real
   regressions, not noise. In simulation, a naive gate blocks 44% of PRs that changed nothing; evalgate blocks under 5%.
+  Real run: [swapping Opus for Haiku](https://github.com/Kage7047/evalgate/pull/6) on the example suite.
 - **[tamperlog](https://github.com/Kage7047/tamperlog)**: a tamper-evident audit log in Go:
   hash-chained entries and ed25519 checkpoints kept by a witness, with 11 attacks showing what each
   layer catches and the one gap that remains.
@@ -78,6 +80,7 @@ those tests can fail. I write about what they find at **[kage7047.github.io](htt
 
 ### Writing
 
+- [My migration had a lock_timeout. It still blocked writes for 16 seconds.](https://kage7047.github.io/writing/lock-timeout-did-not-help/)
 - [My admission policy said Fail. Kyverno let everything in.](https://kage7047.github.io/writing/kyverno-fails-open/)
 - [Every feature I added to my Raft hid a bug from my tests](https://kage7047.github.io/writing/features-hide-bugs/)
 - [Adding workers made my Postgres queue 5× slower](https://kage7047.github.io/writing/more-workers-slower/)
