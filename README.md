@@ -1,14 +1,25 @@
 ### Hi, I'm Ilya 👋
 
-Backend and DevSecOps engineer based in Warsaw. I'm the CTO and sole engineer at
-**[NudgeLink](https://nudgelink.co)**, an AI SDR for LinkedIn outreach. I designed and built it end to end,
-from the job queue and lead-scoring pipeline to Stripe billing, and I run it in production:
-CI, deploys, monitoring, backups and incident fixes.
-I also work on contract as a DevOps engineer for a healthcare technology company: a locked-down
-PostgreSQL environment for medical data, with restore-tested backups, host hardening and alerting.
-I'm finishing a B.Eng. in Cybersecurity (VIZJA University, formerly AEH, 2027), so security is part
-of how I build from the start. Every project here ships with tests that attack it, and controls that prove
-those tests can fail. I write about what they find at **[kage7047.github.io](https://kage7047.github.io)**.
+Backend & Applied AI engineer based in Warsaw, authorized to work in Poland
+and the EU. I build production LLM systems and the backend underneath them:
+agent workflows, evals in CI, job queues, billing, and the tests that prove
+they hold up.
+
+I'm the sole engineer at [NudgeLink](https://nudgelink.co), an AI SDR for
+LinkedIn outreach that I designed and built end to end — durable multi-week
+agent workflows on Postgres + Celery, Stripe billing, per-call LLM cost
+metering, 4,400+ unit and 460+ integration tests — and I run it in production.
+
+I also work on contract as a DevOps engineer for a healthcare technology
+company: a locked-down PostgreSQL environment for medical data, with
+restore-tested backups, host hardening and alerting.
+
+Finishing a B.Eng. in Cybersecurity (VIZJA University, 2027), so security is
+part of how I build from the start. I write about what the tests find at
+[kage7047.github.io](https://kage7047.github.io).
+
+**Open to full-time Backend / Applied AI / Founding Engineer roles — EU
+remote or Warsaw hybrid.**
 
 - **Backend:** Python · Go · FastAPI · Celery · PostgreSQL / pgvector · Redis · REST APIs & webhooks
 - **Full-stack:** TypeScript · Next.js · Astro · React · Supabase
